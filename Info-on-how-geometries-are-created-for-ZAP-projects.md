@@ -1,0 +1,3 @@
+Active publicly visible projects that have reached the "application filed" milestone and don't already have geometries stored in the project_geoms table are records where a geometry is created by Labs.  Code that filters for this subset of records is [here](https://github.com/NYCPlanning/labs-zap-api/blob/develop/src/project/geometries/geometries.service.ts#L11).  After creation, a geometry is not updated unless a planner manually triggers an update for some reason (e.g. fixing a data error).
+
+The geom creation broke when Labs switched the ETL to use the CRM API.  The process of creating geometry data could be improved.  Lab's ideal solution is to have CRM enhancement that adds a field to the BBL record where they can write a JSON blob.
